@@ -1,4 +1,4 @@
-# Langage
+﻿# Langage
 
 Le langage est indépendant des cibles. JavaScript et Python sont les backends actifs ; C, C++ et Java sont visibles mais indisponibles.
 
@@ -43,7 +43,7 @@ Aucune conversion implicite, aucune promotion, aucun type de secours. Les litté
 | `CastExpression` | conversion numérique explicite |
 | `ArrayLiteral`, `ArrayCreation`, `ArrayAccess` | tableaux |
 | `LambdaExpression` | fonction anonyme, corps expression |
-| `ForEach` | parcours avec rappel |
+| `ForEachStatement` | parcours avec rappel |
 | `MathCall` | opération native SP3 |
 | `PrintStatement` | sortie de simulation |
 

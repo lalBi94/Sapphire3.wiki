@@ -1,4 +1,4 @@
-# Interface
+﻿# Interface
 
 ## Barre supérieure
 
@@ -22,7 +22,7 @@ La barre peut être repliée avec le chevron à droite ; elle passe sur plusieur
 - Bouton **+** en haut à droite : ouvre le même menu que le clic droit, ancré sous le bouton.
 - **Comment** : titre, texte multiligne, formules KaTeX entre `$$ … $$`.
 - **Image** : image locale intégrée, légende, remplacement.
-- Actions de carte : masquer, verrouiller, supprimer (module), changer la vue des widgets.
+- Actions de carte : masquer, verrouiller, supprimer (module, note ou image), changer la vue des widgets.
 
 ## Menus de nœud
 
