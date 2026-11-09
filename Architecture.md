@@ -27,8 +27,9 @@ abstract/           site statique de présentation
 - **AST dérivé** : arbre tolérant, trous et fragments invalides.
 - **Sémantique** : portées, déclarations, types, génériques, diagnostics.
 - **Mutations** : insertion, édition, suppression, déplacement, duplication, réordonnancement, contrats. Atomiques, avec réanalyse et rejet des régressions dures.
-- **Simulation** : sous-ensemble typé, budget borné, trace.
+- **Simulation** : Run live coopératif par défaut, Run borné, debug, trace.
 - **Transpilation** : JavaScript et Python.
+- **Dashboard** : export HTML autonome avec moteur embarqué.
 
 ## Données
 
@@ -48,13 +49,14 @@ La source logique est la référence. L’AST, les types, les diagnostics et les
 pnpm test
 ```
 
-536 tests Node et Python couvrent notamment :
+624 tests Node et Python couvrent notamment :
 
 - moteur, types, portées, génériques, lambdas, pointeurs ;
 - mutations et diagnostics ;
 - workspace, migrations, sauvegardes ;
 - transpilation JavaScript/Python ;
 - exemples, widgets, exercices, verrou PBKDF2 ;
+- Run live, dashboard exporté et mini-carte ;
 - accessibilité pure et formats.
 
 ## CI
@@ -62,9 +64,10 @@ pnpm test
 `.github/workflows/ci.yml` s’exécute sur chaque pull request :
 
 1. installation `pnpm --frozen-lockfile` ;
-2. contrôle des espaces, marqueurs de conflit et tests focalisés ;
-3. `pnpm test` ;
-4. `pnpm build`.
+2. construction et tests du sidecar Discord ;
+3. contrôle des espaces, marqueurs de conflit et tests focalisés ;
+4. `pnpm test` ;
+5. `pnpm build`.
 
 ## Contribuer
 

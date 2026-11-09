@@ -12,6 +12,7 @@ Cette séparation permet d’éditer l’interface sans toucher au programme, et
 
 - Le **canvas** est la surface navigable.
 - Une carte **Module** est une unité logique. Elle partage son identifiant avec un module source.
+- Une carte **Class** est un module source `kind: 'class'` avec deux scopes, **public** et **private**.
 - Un **nœud** est une construction du langage : fonction, variable, condition, boucle, littéral, etc.
 - Les nœuds sont reliés par des **slots** (`children`) : `initializer`, `test`, `body`, `statements`, `parameters`…
 - Une **référence** pointe vers une déclaration sans être un enfant syntaxique.
@@ -41,6 +42,14 @@ Aucune conversion implicite. Une expression non typable reste représentable, ma
 - Les fonctions et types se déclarent à la racine d’un module.
 - Un export rend une fonction visible aux autres modules ; un import crée un nom local.
 - Une flèche courbe relie l’exportateur au module qui utilise réellement l’export.
+
+## Classes
+
+Une classe est un module `kind: 'class'` avec deux scopes : **public** et **private**. Ses membres — attributs, constantes, méthodes et constructeur — portent une visibilité. Elle s’instancie avec `new`, `this` désigne l’instance courante et son type `{kind:'class', classId}` s’annote comme les autres types. Aucun héritage ni polymorphisme ; la transpilation des classes est refusée.
+
+## Workspace
+
+Le workspace est un **dossier version 3** choisi par l’utilisateur, contenant `workspace.sp3`, `images/` et `backups/`. Les versions 1 et 2 sont migrées à la lecture. Voir [Fichiers `.sp3`](Fichiers-sp3).
 
 ## Ce qui reste hors du modèle logique
 

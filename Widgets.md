@@ -1,6 +1,6 @@
 # Widgets
 
-Les cartes spéciales sont adossées à un **module caché normal**. Elles partagent son identifiant, exposent des fonctions exportées et participent aux flèches de dépendance. Chaque carte propose une bascule **aperçu / code du module**.
+Les cartes spéciales sont adossées à un **module caché normal**. Elles partagent son identifiant, exposent des fonctions exportées et participent aux flèches de dépendance. Chaque carte propose une bascule **aperçu / code du module**. Les **boutons d’entrée** sont des cartes interactives distinctes, reliées à une fonction `onClick(bool)`.
 
 ## Screen
 
@@ -62,12 +62,39 @@ Voyant piloté par trois canaux entiers 0–255.
 - Halo sur le canal le plus lumineux ; valeurs affichées sous le voyant.
 - Suit les pas et les images d’écran.
 
+## Boutons d’entrée
+
+Un bouton est une carte interactive avec deux modes : **toggle** ou **hold**. Il expose une globale `INPUT_SP3_GLOBAL_ISPRESS_<N>` et une fonction `INPUT_SP3_GLOBAL_ONCLICK_<N>(bool)`. Le panneau de la carte permet de lier cette fonction à une fonction du projet.
+
+Pendant le **Run live**, l’état du bouton est appliqué entre deux frames, sans relancer le programme. La fonction liée reçoit `true` ou `false`. Voir l’exemple **Simple → Input**.
+
+## XY plot
+
+Traceur 2D interactif basé sur **Mafs**.
+
+- Exports : `XYPLOT_SP3_SET_FUNCTION_<N>(fn)`, `SET_RANGE_<N>(xMin, xMax)`, `CLEAR_<N>()`.
+- La fonction doit avoir la signature `(double) -> double`.
+- L’échantillonnage suit le pas courant ; Mafs gère le déplacement et le zoom.
+- Rendu local dans l’application ; le dashboard exporté reprend le traceur avec uPlot.
+
+## Oscilloscope
+
+Instrument multicanal basé sur **uPlot**.
+
+- Exports : `OSCILLOSCOPE_SP3_ADD_CHANNEL_<N>(fn)`, `SET_CHANNEL_<N>(id, fn)`, `REMOVE_CHANNEL_<N>(id)`, `SET_RANGE_<N>(xMin, xMax)`, `CLEAR_<N>()`.
+- Jusqu’à **six canaux** échantillonnés sur une fenêtre commune.
+- uPlot gère le tracé et le zoom ; le dashboard exporté l’embarque.
+
 ## Transpilation
 
-La présence d’un widget rend le programme **non transpilable** vers JavaScript/Python. Les codes sont explicites (`TRANSPILE_SCREEN_UNSUPPORTED`, `TRANSPILE_GAUGE_UNSUPPORTED`, etc.). Les widgets restent simulables et exportables en SVG comme cartes.
+La présence d’un widget ou d’un bouton d’entrée rend le programme **non transpilable** vers JavaScript/Python. Les codes sont explicites (`TRANSPILE_SCREEN_UNSUPPORTED`, `TRANSPILE_XY_PLOT_UNSUPPORTED`, `TRANSPILE_OSCILLOSCOPE_UNSUPPORTED`, `TRANSPILE_INPUT_BUTTON_UNSUPPORTED`, etc.). Les widgets restent simulables et exportables en SVG comme cartes.
+
+## Dashboard exporté
+
+Les widgets, les commentaires KaTeX et les contrats peuvent être embarqués dans un fichier HTML autonome. Voir [Dashboard exporté](Dashboard-exporte).
 
 ## Limites
 
 - Pas de nouveau type logique : ce sont des modules ordinaires.
-- Les widgets ne sont pas des entrées interactives.
-- BarChart/Heatmap ne sont pas des composants UI tiers : rendu local, thème de l’application.
+- Les widgets ne sont pas des entrées interactives ; seuls les **boutons d’entrée** le sont.
+- BarChart/Heatmap/XY plot/Oscilloscope ne sont pas des composants UI tiers dans l’application : rendu local et thème de l’application ; le dashboard exporté embarque Mafs/uPlot selon le cas.

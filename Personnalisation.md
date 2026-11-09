@@ -2,9 +2,9 @@
 
 ## Thèmes
 
-**Theme** propose des palettes prédéfinies et des thèmes personnalisés créés par l’utilisateur. Les couleurs sont centralisées dans `src/styles/tokens.css`.
+**Theme** propose des palettes prédéfinies et des thèmes personnalisés créés par l’utilisateur. Chaque thème dispose d’une **variante sombre et d’une variante claire**, et l’apparence active est une préférence globale appliquée à tous les thèmes. Les couleurs sont centralisées dans `src/styles/tokens.css`.
 
-Le thème s’applique à l’interface et aux exports SVG. Les préférences sont stockées localement, jamais dans le `.sp3`.
+Le thème s’applique à l’interface, aux exports SVG et au dashboard exporté. Les préférences sont stockées localement, jamais dans le workspace.
 
 ## Langues
 

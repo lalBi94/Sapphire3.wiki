@@ -14,6 +14,10 @@ Audit **axe-core 4.10.2** réalisé le 6 novembre 2026 sur Chromium/WebView2.
 | Panneau d’exercice : élève, édition, verrouillé | 0 violation |
 | Fenêtre de paramètres | 0 violation |
 
+## Site public
+
+Audit **axe-core 4.10.2** du 9 novembre 2026 sur l’accueil de la vitrine, en anglais et en arabe : **0 violation** après l’animation d’entrée. Le sélecteur de langue expose un libellé traduit et la direction RTL est appliquée pour l’arabe.
+
 ## Corrections
 
 - Contraste de la version dans la barre (4,42 → ≥ 4,5).

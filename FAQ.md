@@ -43,11 +43,10 @@ Il n’apparaît qu’après un **Check** dont **tous** les tests passent. Relan
 Le fichier peut être :
 
 - une version future ou malformée ;
-- un ancien workspace avec un module `main` (non migré) ;
 - un JSON avec doublons d’identifiants, géométrie invalide ou carte incohérente ;
 - un fichier de plus de 20 Mio.
 
-L’import est validé avant remplacement ; en cas d’erreur, le document courant reste intact.
+Les workspaces versions 1 et 2 sont migrés à la lecture. L’import est validé avant remplacement ; en cas d’erreur, le document courant reste intact.
 
 ## Undo ne restaure pas un déplacement ou une annotation
 
@@ -55,7 +54,19 @@ Undo/redo couvre les **mutations structurelles** (insertion, suppression, éditi
 
 ## Les widgets ne se transpilent pas
 
-Screen, Gauge, ProgressBar, BarChart, Heatmap, LED et RGB LED reposent sur des modules cachés et des opérations natives. Leur présence bloque explicitement la transpilation (`TRANSPILE_*_UNSUPPORTED`). Ils restent simulables.
+Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot et Oscilloscope reposent sur des modules cachés et des opérations natives. Leur présence bloque explicitement la transpilation (`TRANSPILE_*_UNSUPPORTED`). Ils restent simulables.
+
+## Les classes sont-elles transpilées ?
+
+Non. Les classes sont simulables, avec leurs membres public/private, `new` et `this`, mais leur transpilation est refusée (`TRANSPILE_CLASS_UNSUPPORTED`). Il n’y a ni héritage ni polymorphisme.
+
+## Quelle différence entre Run live et Run borné ?
+
+**Run live** est le mode par défaut : exécution coopérative sans budget total, Pause/Reprise/Stop, vitesse 1 à 100 et entrées appliquées entre deux frames. **Run borné** précalcule une trace finie avec un budget de pas, utilisée par le debug et les contrats. Le dashboard exporté peut exécuter le vrai live ou rejouer une trace.
+
+## Le site public est-il traduit ?
+
+Oui. La vitrine reprend les huit langues de l’application, avec l’anglais par défaut. Le choix est mémorisé dans le navigateur et l’arabe passe la page en RTL. Les captures restent en anglais ; les pages techniques de documentation restent en français.
 
 ## C, C++ et Java sont indisponibles
 
@@ -63,8 +74,8 @@ Seuls **JavaScript** et **Python** sont actifs. Les autres cibles sont visibles 
 
 ## Où sont mes fichiers et préférences ?
 
-- Les `.sp3` sont enregistrés **où vous choisissez**.
-- Langue, thème, chemins récents, dernier fichier et raccourcis sont dans le répertoire de données persistant de l’application.
+- Un workspace est un dossier choisi par vous, avec `workspace.sp3`, `images/` et `backups/`.
+- Langue, thème, chemins récents, dernier workspace et raccourcis sont dans le répertoire de données persistant de l’application.
 - La copie de récupération y est aussi. Rien de tout cela n’est dans le dossier d’installation.
 
 ## Les tests d’exercice sont visibles dans le JSON
@@ -73,4 +84,4 @@ Oui. C’est un outil d’entraînement, pas un examen surveillé. Le verrou pro
 
 ## Combien de tests ?
 
-**536** tests Node et Python. Voir [Architecture](Architecture).
+**624** tests Node et Python. Voir [Architecture](Architecture).

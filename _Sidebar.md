@@ -2,6 +2,7 @@
 
 - [Accueil](Home)
 - [Installation](Installation)
+- [Téléchargements](https://github.com/lalBi94/Sapphire3/releases)
 
 **Comprendre**
 
@@ -13,6 +14,7 @@
 
 - [Simulation et debug](Simulation-et-debug)
 - [Widgets](Widgets)
+- [Dashboard exporté](Dashboard-exporte)
 - [Exercices](Exercices)
 - [Fichiers .sp3](Fichiers-sp3)
 - [Personnalisation](Personnalisation)
@@ -26,4 +28,4 @@
 
 ---
 
-[GitHub](https://github.com/lalBi94/Sapphire3) · [Site](https://lalbi94.github.io/Sapphire3/)
+[GitHub](https://github.com/lalBi94/Sapphire3) · [Site](https://lalbi94.github.io/Sapphire3/visual/)

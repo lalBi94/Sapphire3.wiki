@@ -44,6 +44,9 @@ Aucune conversion implicite, aucune promotion, aucun type de secours. Les litté
 | `ArrayLiteral`, `ArrayCreation`, `ArrayAccess` | tableaux |
 | `LambdaExpression` | fonction anonyme, corps expression |
 | `ForEachStatement` | parcours avec rappel |
+| `NewExpression` | instanciation d’une classe |
+| `MemberExpression` | lecture ou appel d’un membre |
+| `ThisExpression` | instance courante dans une méthode |
 | `MathCall` | opération native SP3 |
 | `PrintStatement` | sortie de simulation |
 
@@ -63,6 +66,16 @@ Aucune conversion implicite, aucune promotion, aucun type de secours. Les litté
 - Imports avec nom local.
 - Une référence intermodule passe par un import explicite.
 - Les flèches de dépendance n’apparaissent que pour un export réellement utilisé.
+
+## Classes
+
+Une carte **Class** crée un module source `kind: 'class'` avec deux scopes : **public** et **private**. Chaque membre — attribut, constante, méthode, constructeur compris — porte sa visibilité. Une classe s’instancie avec `new`, son type `{kind:'class', classId}` est annotable sur les variables, constantes, paramètres et retours, et `this` désigne l’instance courante dans les méthodes et le constructeur.
+
+- Constructeur nommé `constructor`, retour `void`, visibilité public ou private.
+- Accès privés et constructeurs privés contrôlés.
+- Aucun héritage ni polymorphisme.
+- La simulation crée l’instance, initialise les attributs et lie `this`.
+- La transpilation des classes reste refusée (`TRANSPILE_CLASS_UNSUPPORTED`).
 
 ## Génériques
 
@@ -102,7 +115,8 @@ Toutes sont locales, sans effet natif ni réseau.
 
 ## Limites
 
-- Pas de classes, structures ou sous-modules.
+- Classes sans héritage ni polymorphisme ; leur transpilation est refusée.
+- Pas de structures ni de sous-modules.
 - `TypeDeclaration` reste un alias.
 - Pas d’interfaces ni d’héritage.
-- Pas de saisie interactive, de fichier ou de réseau dans le programme simulé.
+- Pas de saisie interactive, de fichier ou de réseau dans le programme simulé, hors boutons d’entrée déclarés par le projet.

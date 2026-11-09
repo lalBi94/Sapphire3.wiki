@@ -1,6 +1,6 @@
 # Sapphire 3
 
-**Programmation visuelle fondée sur un AST, pour Windows.**
+**Programmation visuelle fondée sur un AST, pour Windows, Linux et macOS.**
 
 Sapphire 3 est une application desktop où chaque carte posée sur le canvas est une construction d’un langage typé. Le moteur analyse, type et vérifie le programme avant toute génération. Le texte reste possible, mais il n’est plus le point de départ.
 
@@ -8,24 +8,30 @@ Sapphire 3 est une application desktop où chaque carte posée sur le canvas est
 
 | | |
 | --- | --- |
-| Version de développement | `0.1.0-beta.3` |
-| Plateforme | Windows 10/11, WebView2 |
+| Version de développement | `0.1.0-beta.8` |
+| Plateformes | Windows 10/11 validé ; Linux x64/ARM64 et macOS universel construits, à tester |
 | Stack | React 19, Vite 8, JavaScript/JSX, CSS, pnpm, Neutralinojs |
 | Licence | MIT |
-| Tests | 536 tests Node et Python |
-| Exemples | 46 projets locaux |
+| Tests | 624 tests Node et Python, 3 tests du site public |
+| Exemples | 64 projets locaux |
 | Langues | 8 (anglais, français, chinois, espagnol, arabe, japonais, hindi, russe) |
+
+## Télécharger et découvrir
+
+- [Dernière bêta](https://github.com/lalBi94/Sapphire3/releases/tag/v0.1.0-beta.8) — ZIP Windows, installateur, Linux x64/ARM64 et macOS universel.
+- [Site public](https://lalbi94.github.io/Sapphire3/visual/) — accueil, téléchargements, dashboards et documentation visuelle, en huit langues.
 
 ## Par où commencer
 
-- [Installation](Installation) — installer, ZIP portable ou environnement de développement.
-- [Concepts](Concepts) — canvas, modules, AST, typage, point d’entrée.
+- [Installation](Installation) — Windows, Linux, macOS ou environnement de développement.
+- [Concepts](Concepts) — canvas, modules, classes, AST, typage, point d’entrée.
 - [Interface](Interface) — navigation, menus, panneaux, raccourcis.
-- [Langage](Langage) — types, constructions, expressions, contrats.
-- [Simulation et debug](Simulation-et-debug) — exécuter, inspecter, corriger.
-- [Widgets](Widgets) — Screen, Gauge, ProgressBar, BarChart, Heatmap, LED.
+- [Langage](Langage) — types, constructions, expressions, classes, contrats.
+- [Simulation et debug](Simulation-et-debug) — Run live, Run borné, inspection, correction.
+- [Widgets](Widgets) — Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot, Oscilloscope.
+- [Dashboard exporté](Dashboard-exporte) — fichier HTML autonome, widgets, Run live et thèmes.
 - [Exercices](Exercices) — mode prof/élève, tests, verrou, solutions.
-- [Fichiers `.sp3`](Fichiers-sp3) — format, autosauvegarde, sauvegardes.
+- [Fichiers `.sp3`](Fichiers-sp3) — workspace version 3, autosauvegarde, sauvegardes.
 - [FAQ](FAQ) — problèmes courants.
 
 ## Ce que le projet est
@@ -33,7 +39,8 @@ Sapphire 3 est une application desktop où chaque carte posée sur le canvas est
 - Un environnement visuel **local**, sans backend ni service distant à l’exécution.
 - Un moteur **pur**, indépendant de React, du DOM et des API natives.
 - Un modèle source **JSON versionné**, distinct de l’AST et de la présentation.
-- Un outil d’apprentissage : simulation, debug, exemples, exercices corrigeables.
+- Un outil d’apprentissage : Run live, debug, exemples, exercices corrigeables.
+- Un générateur de **dashboard HTML autonome** pour présenter un projet et ses widgets.
 
 ## Ce que le projet n’est pas
 

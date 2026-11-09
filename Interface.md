@@ -21,7 +21,8 @@ La barre peut être repliée avec le chevron à droite ; elle passe sur plusieur
 - Double-clic sur le titre (ou F2) pour renommer un module.
 - Bouton **+** en haut à droite : ouvre le même menu que le clic droit, ancré sous le bouton.
 - **Comment** : titre, texte multiligne, formules KaTeX entre `$$ … $$`.
-- **Image** : image locale intégrée, légende, remplacement.
+- **Image** : image locale intégrée ou liée dans `images/`, légende, remplacement.
+- **Boutons d’entrée** : carte interactive toggle/hold liée à une fonction `onClick(bool)`.
 - Actions de carte : masquer, verrouiller, supprimer (module, note ou image), changer la vue des widgets.
 
 ## Menus de nœud
@@ -31,11 +32,18 @@ Le menu propose les ajouts compatibles avec le contexte lexical, groupés par ca
 ## Panneaux
 
 - **Propriétés** : édition, enfants, diagnostics, contrats, hiérarchie du projet, export du nœud.
-- **Simulation** : sortie, pause/reprise/arrêt, vitesse, Free run.
+- **Simulation** : Run live par défaut, sortie, pause/reprise/arrêt, vitesse 1 à 100, Free run.
 - **Debug** : navigation, mémoire, points d’arrêt.
 - **Transpilation** : JavaScript/Python, aperçu, copie, export.
+- **Dashboard** : configuration de l’export HTML autonome dans **Settings → Export**.
 - **Favoris**, **Recherche de blocs**, **Graphes**, **Fenêtre de paramètres**.
 - Les fenêtres flottantes se déplacent, se redimensionnent, se plient et s’aimantent aux bords.
+
+## Run live et dashboard
+
+**Run live** est le mode par défaut : exécution continue, Pause/Reprise/Stop, vitesse 1 à 100 et entrées des boutons appliquées entre deux frames. **Run borné** reste accessible dans le menu pour précalculer une trace finie.
+
+**Settings → Export** configure un dashboard HTML autonome : nom, description, thème, widgets, commentaires, contrats, mini-carte des modules et classes, Run/Pause/Stop, Run live et Run autonomous. Voir [Dashboard exporté](Dashboard-exporte).
 
 ## Sélection et édition
 
