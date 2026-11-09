@@ -68,6 +68,12 @@ Un bouton est une carte interactive avec deux modes : **toggle** ou **hold**. Il
 
 Pendant le **Run live**, l’état du bouton est appliqué entre deux frames, sans relancer le programme. La fonction liée reçoit `true` ou `false`. Voir l’exemple **Simple → Input**.
 
+## Entrée numérique
+
+Champ entier `int` 32 bits, avec pas −/+, saisie clavier et focus visible. Le module caché déclare `INPUT_SP3_GLOBAL_ONCHANGE_<n>` de type `(int) -> void`, initialisée à `INPUT_SP3_GLOBAL_NOOP_<n>`. La carte propose un sélecteur de fonction `(int) -> void` et une bascule aperçu/code.
+
+Chaque changement entier valide appelle la fonction liée avec la nouvelle valeur. La valeur et la vue sont conservées dans la présentation du workspace ; le dashboard exporté reprend la valeur et le callback. La transpilation JavaScript/Python est refusée (`TRANSPILE_INPUT_NUMBER_UNSUPPORTED`). Les entrées flottantes ne sont pas encore disponibles.
+
 ## XY plot
 
 Traceur 2D interactif basé sur **Mafs**.

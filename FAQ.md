@@ -54,7 +54,7 @@ Undo/redo couvre les **mutations structurelles** (insertion, suppression, éditi
 
 ## Les widgets ne se transpilent pas
 
-Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot et Oscilloscope reposent sur des modules cachés et des opérations natives. Leur présence bloque explicitement la transpilation (`TRANSPILE_*_UNSUPPORTED`). Ils restent simulables.
+Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot, Oscilloscope, les boutons d’entrée et l’entrée numérique reposent sur des modules cachés et des opérations natives. Leur présence bloque explicitement la transpilation (`TRANSPILE_*_UNSUPPORTED`). Ils restent simulables.
 
 ## Les classes sont-elles transpilées ?
 

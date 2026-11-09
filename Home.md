@@ -28,7 +28,7 @@ Sapphire 3 est une application desktop où chaque carte posée sur le canvas est
 - [Interface](Interface) — navigation, menus, panneaux, raccourcis.
 - [Langage](Langage) — types, constructions, expressions, classes, contrats.
 - [Simulation et debug](Simulation-et-debug) — Run live, Run borné, inspection, correction.
-- [Widgets](Widgets) — Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot, Oscilloscope.
+- [Widgets](Widgets) — Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot, Oscilloscope, boutons et entrée numérique.
 - [Dashboard exporté](Dashboard-exporte) — fichier HTML autonome, widgets, Run live et thèmes.
 - [Exercices](Exercices) — mode prof/élève, tests, verrou, solutions.
 - [Fichiers `.sp3`](Fichiers-sp3) — workspace version 3, autosauvegarde, sauvegardes.
