@@ -2,17 +2,17 @@
 
 ## Télécharger
 
-La dernière préversion est `0.1.0-beta.8` :
+La dernière préversion est `0.1.0-beta.9` :
 
-- [Release GitHub](https://github.com/lalBi94/Sapphire3/releases/tag/v0.1.0-beta.8)
+- [Release GitHub](https://github.com/lalBi94/Sapphire3/releases/tag/v0.1.0-beta.9)
 - [Site public](https://lalbi94.github.io/Sapphire3/visual/) — accueil et téléchargements par système.
 
 ## Windows
 
 Deux formats sont produits :
 
-- **Installateur** `Sapphire3-0.1.0-beta.8-windows-setup.exe` — installation par utilisateur dans `%LOCALAPPDATA%\Programs\Sapphire 3`, sans droit administrateur, avec raccourcis et désinstallation.
-- **ZIP portable** `Sapphire3-0.1.0-beta.8-windows.zip` — à décompresser dans un dossier accessible en écriture, puis lancer `Sapphire3.exe`.
+- **Installateur** `Sapphire3-0.1.0-beta.9-windows-setup.exe` — installation par utilisateur dans `%LOCALAPPDATA%\Programs\Sapphire 3`, sans droit administrateur, avec raccourcis et désinstallation.
+- **ZIP portable** `Sapphire3-0.1.0-beta.9-windows.zip` — à décompresser dans un dossier accessible en écriture, puis lancer `Sapphire3.exe`.
 
 Prérequis : **Windows 10/11** avec **Microsoft Edge WebView2**. Node.js n’est pas nécessaire pour exécuter l’application.
 
@@ -20,14 +20,14 @@ Prérequis : **Windows 10/11** avec **Microsoft Edge WebView2**. Node.js n’est
 
 ## Linux
 
-- **x64** : `Sapphire3-0.1.0-beta.8-linux-x64.tar.gz`.
-- **ARM64** : `Sapphire3-0.1.0-beta.8-linux-arm64.tar.gz`.
+- **x64** : `Sapphire3-0.1.0-beta.9-linux-x64.tar.gz`.
+- **ARM64** : `Sapphire3-0.1.0-beta.9-linux-arm64.tar.gz`.
 
 Décompressez l’archive, puis lancez `./Sapphire3`. **WebKitGTK 4.1** et les bibliothèques système de la distribution sont requis. Aucun paquet `.deb`, `.rpm`, AppImage ou Flatpak n’est fourni.
 
 ## macOS
 
-Téléchargez `Sapphire3-0.1.0-beta.8-macos-universal.zip` et ouvrez `Sapphire 3.app`. **macOS 11** ou ultérieur est requis. Le bundle est **non signé et non notarié** ; Gatekeeper peut demander une confirmation au premier lancement.
+Téléchargez `Sapphire3-0.1.0-beta.9-macos-universal.zip` et ouvrez `Sapphire 3.app`. **macOS 11** ou ultérieur est requis. Le bundle est **non signé et non notarié** ; Gatekeeper peut demander une confirmation au premier lancement.
 
 > Les paquets Linux et macOS sont compilés depuis l’environnement Windows, mais **ne sont pas testés à l’exécution** sur leur système cible. Le paquet Windows est le seul validé au lancement pour cette bêta.
 

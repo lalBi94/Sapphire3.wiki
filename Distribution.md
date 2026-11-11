@@ -4,6 +4,7 @@
 
 - Dépôt unique : [lalBi94/Sapphire3](https://github.com/lalBi94/Sapphire3).
 - Sources sur `master`, paquets en assets de GitHub Releases.
+- Dernière préversion : [0.1.0-beta.9](https://github.com/lalBi94/Sapphire3/releases/tag/v0.1.0-beta.9).
 - Site public sur la branche `gh-pages`, publié séparément sur [GitHub Pages](https://lalbi94.github.io/Sapphire3/visual/).
 - Licence **MIT** (`LICENSE`), incluse dans les paquets et l’installateur.
 

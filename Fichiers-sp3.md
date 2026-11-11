@@ -33,9 +33,10 @@ Le document interne reprend l’enveloppe suivante :
 ```
 
 - `project` : source logique complète, identifiants, références, types, point d’entrée.
-- `presentation` : cartes, positions, tailles, pliage, notes, images, vue, sélection.
+- `presentation` : cartes, positions, tailles, pliage, notes, images, vue, sélection. Une carte `pluginWidget` porte `pluginId`, `widgetId`, `pluginVersion`, `properties`, `state`, `bindings` et éventuellement `pluginWidgetView` (`widget` par défaut, `definition` pour la définition JSON).
 - `exercise` : manifeste optionnel (voir [Exercices](Exercices)).
 - `dashboard` : configuration optionnelle de l’export Web Dashboard.
+- Les plugins installés et leurs préférences sont hors du workspace, dans la préférence locale `sapphire-plugins`. Un workspace ne déclenche jamais l’installation automatique d’un plugin ; une carte de plugin absente conserve ses données.
 - AST, diagnostics, index et caches sont recalculés, jamais enregistrés.
 
 ## Versions

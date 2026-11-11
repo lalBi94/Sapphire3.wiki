@@ -22,8 +22,20 @@ La barre peut être repliée avec le chevron à droite ; elle passe sur plusieur
 - Bouton **+** en haut à droite : ouvre le même menu que le clic droit, ancré sous le bouton.
 - **Comment** : titre, texte multiligne, formules KaTeX entre `$$ … $$`.
 - **Image** : image locale intégrée ou liée dans `images/`, légende, remplacement.
-- **Boutons d’entrée** : carte interactive toggle/hold liée à une fonction `onClick(bool)`.
+- **Boutons d'entrée** : carte interactive toggle/hold liée à une fonction `onClick(bool)`.
+- **Entrées typées** : entier, décimal et texte, avec un sélecteur de fonction dans un volet **Configuration** pliable.
+- **Sélecteurs RGB/RGBA** : roue chromatique, hexadécimal, canaux et callback `(int[]) -> void`, également dans le volet **Configuration**.
+- **Widgets de plugin** : carte `pluginWidget` avec bascule widget / définition JSON et liens de dépendance vers les modules fournisseurs.
 - Actions de carte : masquer, verrouiller, supprimer (module, note ou image), changer la vue des widgets.
+
+## Menu de création du canvas
+
+Un clic droit sur le canvas vide ouvre le menu de création. Il affiche **trois colonnes** (Programmation, Widgets, Annotations), et une **quatrième colonne Plugins** à droite lorsque des widgets de plugin sont disponibles.
+
+- Les sous-catégories de **Widgets** sont **repliées par défaut** : Affichages, Graphiques, Indicateurs et Entrées.
+- **Entrées** est elle-même divisée en **Boutons**, **Nombres**, **Texte** et **Couleurs**.
+- La recherche en tête filtre les cartes et force l’affichage des résultats imbriqués.
+- Les catégories restent des en-têtes fixes ; seuls les groupes et sous-groupes se plient.
 
 ## Menus de nœud
 

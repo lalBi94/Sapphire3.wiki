@@ -14,6 +14,7 @@
 
 - [Simulation et debug](Simulation-et-debug)
 - [Widgets](Widgets)
+- [Plugins](Plugins)
 - [Dashboard exporté](Dashboard-exporte)
 - [Exercices](Exercices)
 - [Fichiers .sp3](Fichiers-sp3)

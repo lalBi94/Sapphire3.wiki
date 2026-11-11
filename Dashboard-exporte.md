@@ -16,6 +16,8 @@ Le fichier embarque :
 
 - le **moteur de simulation réel** ;
 - les widgets Screen, LED, RGB LED, Gauge, ProgressBar, BarChart, XY plot, Oscilloscope et Heatmap ;
+- les **widgets de plugin** visibles, leurs définitions et les manifestes de plugins actifs ;
+- les **opérations natives de plugin**, revalidées dans le runtime borné et le worker live ;
 - les annotations Comment, formules KaTeX et polices embarquées ;
 - **Run / Pause / Stop** et le panneau **Output** ;
 - une **mini-carte** des modules et classes avec leurs flèches de dépendance et le nœud courant ;
@@ -39,6 +41,8 @@ La disposition initiale est un **bento à deux colonnes**. Les panneaux sont dé
 - Pas de vue code ni d’éditeur embarqué.
 - La mini-carte ne dessine pas les modules internes des widgets.
 - Les contrats affichés proviennent du Run borné, jamais d’une évaluation supposée en live.
+- Les widgets de plugin restent déclaratifs ; un plugin absent produit un panneau de diagnostic sans retirer les données.
+- Les entrées de widget de plugin utilisent les frames de variables du Run borné et du live ; les sorties déclenchent la fonction liée.
 - Les noms saisis et les sorties du programme ne sont pas traduits ; l’interface suit la langue choisie.
 - Le lien GitHub n’est ouvert que sur action du visiteur.
 - Le fichier ne charge aucune ressource distante.

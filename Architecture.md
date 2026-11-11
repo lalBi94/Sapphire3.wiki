@@ -43,20 +43,27 @@ La source logique est la référence. L’AST, les types, les diagnostics et les
 - Pas de bibliothèque UI tierce.
 - Tokens CSS centralisés.
 
+## SDK et plugins
+
+Les SDK locaux sont des packages ESM construits par Vite : `@sapphire3/core` (projet et AST), `@sapphire3/runtime`, `@sapphire3/Transpiler`, `@sapphire3/debug`, `@sapphire3/project`, `@sapphire3/graph` et `@sapphire3/plugin-sdk`. Ils réutilisent le moteur sans React ni API native.
+
+Le **Plugin SDK** ajoute une couche déclarative : manifeste `.sp3plugin`, widgets, opérations natives typées et composites de niveau A. Le registre est configuré avant l’analyse, injecté dans les Workers et revalidé avant exécution. Les widgets restent des cartes de présentation, sans module ni AST. Voir [Plugins](Plugins).
+
 ## Tests
 
 ```sh
 pnpm test
 ```
 
-624 tests Node et Python couvrent notamment :
+770 tests Node et Python couvrent notamment :
 
 - moteur, types, portées, génériques, lambdas, pointeurs ;
 - mutations et diagnostics ;
 - workspace, migrations, sauvegardes ;
 - transpilation JavaScript/Python ;
-- exemples, widgets, exercices, verrou PBKDF2 ;
-- Run live, dashboard exporté et mini-carte ;
+- exemples, widgets, entrées typées, exercices, verrou PBKDF2 ;
+- Run live, dashboard exporté, widgets de plugin et mini-carte ;
+- SDK Core, Runtime, Transpiler, Debug, Project, Graph et Plugin ;
 - accessibilité pure et formats.
 
 ## CI

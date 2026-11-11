@@ -1,6 +1,6 @@
 # Widgets
 
-Les cartes spéciales sont adossées à un **module caché normal**. Elles partagent son identifiant, exposent des fonctions exportées et participent aux flèches de dépendance. Chaque carte propose une bascule **aperçu / code du module**. Les **boutons d’entrée** sont des cartes interactives distinctes, reliées à une fonction `onClick(bool)`.
+Les cartes spéciales sont adossées à un **module caché normal**. Elles partagent son identifiant, exposent des fonctions exportées et participent aux flèches de dépendance. Chaque carte propose une bascule **aperçu / code du module**. Les **boutons**, **entrées typées** et **sélecteurs RGB/RGBA** sont des cartes interactives distinctes, reliées à une fonction. Les **widgets de plugin** sont des cartes de présentation sans module source.
 
 ## Screen
 
@@ -62,17 +62,27 @@ Voyant piloté par trois canaux entiers 0–255.
 - Halo sur le canal le plus lumineux ; valeurs affichées sous le voyant.
 - Suit les pas et les images d’écran.
 
+## Configuration des entrées
+
+Les cartes d’entrée regroupent leur sélecteur de fonction dans un volet **Configuration** pliable, fermé par défaut, sur le même modèle que la carte de widget de plugin. L’aperçu et la valeur restent visibles ; un clic sur l’en-tête révèle le binding. Les anciens boutons `isPress()` sans callback n’affichent pas ce volet.
+
 ## Boutons d’entrée
 
-Un bouton est une carte interactive avec deux modes : **toggle** ou **hold**. Il expose une globale `INPUT_SP3_GLOBAL_ISPRESS_<N>` et une fonction `INPUT_SP3_GLOBAL_ONCLICK_<N>(bool)`. Le panneau de la carte permet de lier cette fonction à une fonction du projet.
+Un bouton est une carte interactive avec deux modes : **toggle** ou **hold**. Le module caché déclare `INPUT_SP3_GLOBAL_ONCLICK_<N>` de type `(boolean) -> void`, initialisée à une fonction vide. Le sélecteur de fonction est dans le volet **Configuration** de la carte ; le binding ajoute automatiquement l’import et l’export nécessaires.
 
-Pendant le **Run live**, l’état du bouton est appliqué entre deux frames, sans relancer le programme. La fonction liée reçoit `true` ou `false`. Voir l’exemple **Simple → Input**.
+Pendant le **Run live**, l’état du bouton est appliqué entre deux frames, sans relancer le programme. Le **hold** appelle la fonction une fois avec `true` à l’appui ; le **toggle** l’appelle immédiatement à l’activation, puis toutes les 500 ms tant qu’il reste actif, et une fois avec `false` à la désactivation. Un clic démarre le live si nécessaire. Les anciens boutons `isPress()` restent lisibles mais ne sont plus exportés. Voir l’exemple **Simple → Input**.
 
-## Entrée numérique
+## Entrées typées
 
-Champ entier `int` 32 bits, avec pas −/+, saisie clavier et focus visible. Le module caché déclare `INPUT_SP3_GLOBAL_ONCHANGE_<n>` de type `(int) -> void`, initialisée à `INPUT_SP3_GLOBAL_NOOP_<n>`. La carte propose un sélecteur de fonction `(int) -> void` et une bascule aperçu/code.
+Trois cartes : `numberInput` (`int`), `floatInput` (`float`) et `stringInput` (`string`). Le module caché déclare `INPUT_SP3_GLOBAL_ONCHANGE_<n>` de type `(int|float|string) -> void`, initialisée à `INPUT_SP3_GLOBAL_NOOP_<n>`. Le sélecteur de fonction, de la même signature, est dans le volet **Configuration** pliable.
 
-Chaque changement entier valide appelle la fonction liée avec la nouvelle valeur. La valeur et la vue sont conservées dans la présentation du workspace ; le dashboard exporté reprend la valeur et le callback. La transpilation JavaScript/Python est refusée (`TRANSPILE_INPUT_NUMBER_UNSUPPORTED`). Les entrées flottantes ne sont pas encore disponibles.
+Les nombres ont un champ stylé avec pas −/+ (1 pour `int`, 0,1 pour `float`) et une saisie clavier ; le texte utilise un champ entre guillemets. Chaque changement valide appelle la fonction liée avec la nouvelle valeur. La valeur et la vue sont conservées dans la présentation du workspace ; le dashboard exporté reprend la valeur et le callback. La transpilation JavaScript/Python est refusée (`TRANSPILE_INPUT_NUMBER_UNSUPPORTED` pour `int`/`float`, `TRANSPILE_INPUT_STRING_UNSUPPORTED` pour `string`).
+
+## Sélecteurs RGB/RGBA
+
+`rgbPicker` et `rgbaPicker` conservent trois ou quatre entiers `0..255`. Le module caché déclare `RGB_PICKER_SP3_GLOBAL_ONCHANGE_<n>` ou `RGBA_PICKER_SP3_GLOBAL_ONCHANGE_<n>` de type `(int[]) -> void`. La carte propose une roue chromatique (teinte/saturation), une luminosité, un champ hexadécimal court ou long, des champs R/G/B/A, des couleurs prédéfinies, un canal alpha pour RGBA et une bascule aperçu/code. Le binding, dans le volet **Configuration**, n’accepte qu’une fonction `(int[]) -> void`.
+
+Le dashboard exporté reprend les deux sélecteurs avec la roue et les champs hexadécimal/alpha. La transpilation est refusée (`TRANSPILE_RGB_PICKER_UNSUPPORTED`, `TRANSPILE_RGBA_PICKER_UNSUPPORTED`).
 
 ## XY plot
 
@@ -91,9 +101,15 @@ Instrument multicanal basé sur **uPlot**.
 - Jusqu’à **six canaux** échantillonnés sur une fenêtre commune.
 - uPlot gère le tracé et le zoom ; le dashboard exporté l’embarque.
 
+## Widgets de plugin
+
+Un widget de plugin est une carte `pluginWidget` de présentation, sans module source ni AST. Il apparaît dans la quatrième colonne **Plugins** du menu de création lorsque des plugins actifs en fournissent. La carte bascule entre le widget et sa **définition déclarative JSON** en lecture seule.
+
+Les entrées sont liées à une variable visible ; les sorties à une fonction `(T) -> void`. Les liaisons produisent des flèches depuis les modules qui déclarent la variable ou la fonction vers la carte du widget. Un widget dont le plugin est absent conserve ses données et affiche un diagnostic. Voir [Plugins](Plugins).
+
 ## Transpilation
 
-La présence d’un widget ou d’un bouton d’entrée rend le programme **non transpilable** vers JavaScript/Python. Les codes sont explicites (`TRANSPILE_SCREEN_UNSUPPORTED`, `TRANSPILE_XY_PLOT_UNSUPPORTED`, `TRANSPILE_OSCILLOSCOPE_UNSUPPORTED`, `TRANSPILE_INPUT_BUTTON_UNSUPPORTED`, etc.). Les widgets restent simulables et exportables en SVG comme cartes.
+La présence d’un widget ou d’une entrée interactive rend le programme **non transpilable** vers JavaScript/Python. Les codes sont explicites (`TRANSPILE_SCREEN_UNSUPPORTED`, `TRANSPILE_XY_PLOT_UNSUPPORTED`, `TRANSPILE_OSCILLOSCOPE_UNSUPPORTED`, `TRANSPILE_INPUT_BUTTON_UNSUPPORTED`, `TRANSPILE_INPUT_NUMBER_UNSUPPORTED`, `TRANSPILE_INPUT_STRING_UNSUPPORTED`, `TRANSPILE_RGB_PICKER_UNSUPPORTED`, `TRANSPILE_RGBA_PICKER_UNSUPPORTED`, etc.). Les widgets restent simulables et exportables en SVG comme cartes.
 
 ## Dashboard exporté
 
@@ -101,6 +117,7 @@ Les widgets, les commentaires KaTeX et les contrats peuvent être embarqués dan
 
 ## Limites
 
-- Pas de nouveau type logique : ce sont des modules ordinaires.
-- Les widgets ne sont pas des entrées interactives ; seuls les **boutons d’entrée** le sont.
+- Pas de nouveau type logique : ce sont des modules ordinaires, sauf les widgets de plugin qui restent hors source logique.
+- Les widgets ne sont pas des entrées interactives ; seuls les **boutons**, **entrées typées** et **sélecteurs RGB/RGBA** le sont.
+- Les widgets de plugin sont déclaratifs : pas de composant React ou JavaScript tiers, pas de HTML ni de ressource distante.
 - BarChart/Heatmap/XY plot/Oscilloscope ne sont pas des composants UI tiers dans l’application : rendu local et thème de l’application ; le dashboard exporté embarque Mafs/uPlot selon le cas.

@@ -54,7 +54,11 @@ Undo/redo couvre les **mutations structurelles** (insertion, suppression, éditi
 
 ## Les widgets ne se transpilent pas
 
-Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot, Oscilloscope, les boutons d’entrée et l’entrée numérique reposent sur des modules cachés et des opérations natives. Leur présence bloque explicitement la transpilation (`TRANSPILE_*_UNSUPPORTED`). Ils restent simulables.
+Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot, Oscilloscope, les boutons, les entrées typées et les sélecteurs RGB/RGBA reposent sur des modules cachés et des opérations natives. Leur présence bloque explicitement la transpilation (`TRANSPILE_*_UNSUPPORTED`). Ils restent simulables. Les widgets de plugin sont des cartes de présentation sans module source ; leurs opérations natives suivent les émetteurs du plugin et le C les refuse.
+
+## Les plugins sont-ils exécutés comme du code tiers ?
+
+Non. Un plugin est un manifeste JSON déclaratif `.sp3plugin` : widgets, opérations natives typées et composites de niveau A. Aucun `eval`, `new Function`, import de code tiers, marketplace ou backend distant n’est utilisé. Les opérations natives sont revalidées dans le run borné et le live ; les permissions fichiers, réseau et API native sont déclarées mais refusées. Voir [Plugins](Plugins).
 
 ## Les classes sont-elles transpilées ?
 
@@ -84,4 +88,4 @@ Oui. C’est un outil d’entraînement, pas un examen surveillé. Le verrou pro
 
 ## Combien de tests ?
 
-**624** tests Node et Python. Voir [Architecture](Architecture).
+**770** tests Node et Python. Voir [Architecture](Architecture).

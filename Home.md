@@ -8,17 +8,17 @@ Sapphire 3 est une application desktop où chaque carte posée sur le canvas est
 
 | | |
 | --- | --- |
-| Version de développement | `0.1.0-beta.8` |
+| Version de développement | `0.1.0-beta.9` |
 | Plateformes | Windows 10/11 validé ; Linux x64/ARM64 et macOS universel construits, à tester |
 | Stack | React 19, Vite 8, JavaScript/JSX, CSS, pnpm, Neutralinojs |
 | Licence | MIT |
-| Tests | 624 tests Node et Python, 3 tests du site public |
-| Exemples | 64 projets locaux |
+| Tests | 770 tests Node et Python, 3 tests du site public |
+| Exemples | 65 projets locaux |
 | Langues | 8 (anglais, français, chinois, espagnol, arabe, japonais, hindi, russe) |
 
 ## Télécharger et découvrir
 
-- [Dernière bêta](https://github.com/lalBi94/Sapphire3/releases/tag/v0.1.0-beta.8) — ZIP Windows, installateur, Linux x64/ARM64 et macOS universel.
+- [Dernière bêta](https://github.com/lalBi94/Sapphire3/releases/tag/v0.1.0-beta.9) — ZIP Windows, installateur, Linux x64/ARM64 et macOS universel.
 - [Site public](https://lalbi94.github.io/Sapphire3/visual/) — accueil, téléchargements, dashboards et documentation visuelle, en huit langues.
 
 ## Par où commencer
@@ -28,7 +28,8 @@ Sapphire 3 est une application desktop où chaque carte posée sur le canvas est
 - [Interface](Interface) — navigation, menus, panneaux, raccourcis.
 - [Langage](Langage) — types, constructions, expressions, classes, contrats.
 - [Simulation et debug](Simulation-et-debug) — Run live, Run borné, inspection, correction.
-- [Widgets](Widgets) — Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot, Oscilloscope, boutons et entrée numérique.
+- [Widgets](Widgets) — Screen, Gauge, ProgressBar, BarChart, Heatmap, LED, RGB LED, XY plot, Oscilloscope, boutons, entrées typées et sélecteurs RGB/RGBA.
+- [Plugins](Plugins) — SDK local, widgets déclaratifs, opérations natives et composites de niveau A.
 - [Dashboard exporté](Dashboard-exporte) — fichier HTML autonome, widgets, Run live et thèmes.
 - [Exercices](Exercices) — mode prof/élève, tests, verrou, solutions.
 - [Fichiers `.sp3`](Fichiers-sp3) — workspace version 3, autosauvegarde, sauvegardes.
@@ -41,6 +42,7 @@ Sapphire 3 est une application desktop où chaque carte posée sur le canvas est
 - Un modèle source **JSON versionné**, distinct de l’AST et de la présentation.
 - Un outil d’apprentissage : Run live, debug, exemples, exercices corrigeables.
 - Un générateur de **dashboard HTML autonome** pour présenter un projet et ses widgets.
+- Un **Plugin SDK** local pour ajouter des widgets, des opérations natives et des composites sans modifier le moteur.
 
 ## Ce que le projet n’est pas
 
