@@ -45,7 +45,7 @@ Aucune conversion implicite. Une expression non typable reste représentable, ma
 
 ## Classes
 
-Une classe est un module `kind: 'class'` avec deux scopes : **public** et **private**. Ses membres — attributs, constantes, méthodes et constructeur — portent une visibilité. Elle s’instancie avec `new`, `this` désigne l’instance courante et son type `{kind:'class', classId}` s’annote comme les autres types. Aucun héritage ni polymorphisme ; la transpilation des classes est refusée.
+Une classe est un module `kind: 'class'` avec deux scopes : **public** et **private**. Ses membres — attributs, constantes, méthodes et constructeur — portent une visibilité. Elle s’instancie avec `new`, `this` désigne l’instance courante et son type `{kind:'class', classId}` s’annote comme les autres types. Aucun héritage ni polymorphisme ; les classes sont transpilées en JavaScript/Python et refusées par le C expérimental.
 
 ## Workspace
 

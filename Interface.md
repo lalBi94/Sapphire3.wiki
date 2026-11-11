@@ -46,7 +46,7 @@ Le menu propose les ajouts compatibles avec le contexte lexical, groupés par ca
 - **Propriétés** : édition, enfants, diagnostics, contrats, hiérarchie du projet, export du nœud.
 - **Simulation** : Run live par défaut, sortie, pause/reprise/arrêt, vitesse 1 à 100, Free run.
 - **Debug** : navigation, mémoire, points d’arrêt.
-- **Transpilation** : JavaScript/Python, aperçu, copie, export.
+- **Transpilation** : JavaScript/Python/C expérimental, aperçu, copie, export.
 - **Dashboard** : configuration de l’export HTML autonome dans **Settings → Export**.
 - **Favoris**, **Recherche de blocs**, **Graphes**, **Fenêtre de paramètres**.
 - Les fenêtres flottantes se déplacent, se redimensionnent, se plient et s’aimantent aux bords.

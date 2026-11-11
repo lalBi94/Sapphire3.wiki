@@ -62,7 +62,7 @@ Non. Un plugin est un manifeste JSON déclaratif `.sp3plugin` : widgets, opérat
 
 ## Les classes sont-elles transpilées ?
 
-Non. Les classes sont simulables, avec leurs membres public/private, `new` et `this`, mais leur transpilation est refusée (`TRANSPILE_CLASS_UNSUPPORTED`). Il n’y a ni héritage ni polymorphisme.
+Oui, en **JavaScript** et **Python** : les classes sont simulables avec leurs membres public/private, `new` et `this`, et le code généré conserve les champs, le constructeur et les méthodes. Le **C expérimental** les refuse (`TRANSPILE_C_UNSUPPORTED`). Il n'y a ni héritage ni polymorphisme.
 
 ## Quelle différence entre Run live et Run borné ?
 
@@ -72,9 +72,9 @@ Non. Les classes sont simulables, avec leurs membres public/private, `new` et `t
 
 Oui. La vitrine reprend les huit langues de l’application, avec l’anglais par défaut. Le choix est mémorisé dans le navigateur et l’arabe passe la page en RTL. Les captures restent en anglais ; les pages techniques de documentation restent en français.
 
-## C, C++ et Java sont indisponibles
+## C, C++ et Java : quelles cibles sont disponibles ?
 
-Seuls **JavaScript** et **Python** sont actifs. Les autres cibles sont visibles dans le catalogue mais désactivées.
+**JavaScript** et **Python** sont stables ; la cible **C** est expérimentale et volontairement restreinte (primitives numériques, booléens, chaînes, fonctions, contrôle, pointeurs, pointeurs de fonction nommés, lambdas sans capture et `Print`). **C++** et **Java** restent visibles dans le catalogue mais indisponibles.
 
 ## Où sont mes fichiers et préférences ?
 

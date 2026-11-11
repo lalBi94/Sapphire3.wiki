@@ -1,6 +1,6 @@
 ﻿# Langage
 
-Le langage est indépendant des cibles. JavaScript et Python sont les backends actifs ; C, C++ et Java sont visibles mais indisponibles.
+Le langage est indépendant des cibles. JavaScript, Python et C expérimental sont les backends actifs ; C++ et Java sont visibles mais indisponibles.
 
 ## Types
 
@@ -75,7 +75,7 @@ Une carte **Class** crée un module source `kind: 'class'` avec deux scopes : **
 - Accès privés et constructeurs privés contrôlés.
 - Aucun héritage ni polymorphisme.
 - La simulation crée l’instance, initialise les attributs et lie `this`.
-- La transpilation des classes reste refusée (`TRANSPILE_CLASS_UNSUPPORTED`).
+- Les classes sont transpilées en JavaScript/Python ; le C expérimental les refuse (`TRANSPILE_C_UNSUPPORTED`).
 
 ## Génériques
 
@@ -115,7 +115,7 @@ Toutes sont locales, sans effet natif ni réseau.
 
 ## Limites
 
-- Classes sans héritage ni polymorphisme ; leur transpilation est refusée.
+- Classes sans héritage ni polymorphisme ; transpilées en JavaScript/Python, refusées par le C expérimental.
 - Pas de structures ni de sous-modules.
 - `TypeDeclaration` reste un alias.
 - Pas d’interfaces ni d’héritage.

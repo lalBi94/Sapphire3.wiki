@@ -47,7 +47,7 @@ Sapphire 3 est une application desktop où chaque carte posée sur le canvas est
 ## Ce que le projet n’est pas
 
 - Pas un examen surveillé : les tests d’exercice restent lisibles dans le fichier.
-- Pas un générateur de code universel : JavaScript et Python sont actifs ; C, C++ et Java sont visibles mais indisponibles.
+- Pas un générateur de code universel : JavaScript, Python et C expérimental sont actifs ; C++ et Java sont visibles mais indisponibles.
 - Pas un service cloud : les fichiers sont choisis et conservés par l’utilisateur.
 - Pas un moteur de suggestions : aucune génération automatique de programme.
 

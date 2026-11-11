@@ -109,7 +109,7 @@ Les entrées sont liées à une variable visible ; les sorties à une fonction `
 
 ## Transpilation
 
-La présence d’un widget ou d’une entrée interactive rend le programme **non transpilable** vers JavaScript/Python. Les codes sont explicites (`TRANSPILE_SCREEN_UNSUPPORTED`, `TRANSPILE_XY_PLOT_UNSUPPORTED`, `TRANSPILE_OSCILLOSCOPE_UNSUPPORTED`, `TRANSPILE_INPUT_BUTTON_UNSUPPORTED`, `TRANSPILE_INPUT_NUMBER_UNSUPPORTED`, `TRANSPILE_INPUT_STRING_UNSUPPORTED`, `TRANSPILE_RGB_PICKER_UNSUPPORTED`, `TRANSPILE_RGBA_PICKER_UNSUPPORTED`, etc.). Les widgets restent simulables et exportables en SVG comme cartes.
+La présence d’un widget ou d’une entrée interactive rend le programme **non transpilable** vers JavaScript/Python/C. Les codes sont explicites (`TRANSPILE_SCREEN_UNSUPPORTED`, `TRANSPILE_XY_PLOT_UNSUPPORTED`, `TRANSPILE_OSCILLOSCOPE_UNSUPPORTED`, `TRANSPILE_INPUT_BUTTON_UNSUPPORTED`, `TRANSPILE_INPUT_NUMBER_UNSUPPORTED`, `TRANSPILE_INPUT_STRING_UNSUPPORTED`, `TRANSPILE_RGB_PICKER_UNSUPPORTED`, `TRANSPILE_RGBA_PICKER_UNSUPPORTED`, etc.). Les widgets restent simulables et exportables en SVG comme cartes.
 
 ## Dashboard exporté
 

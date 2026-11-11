@@ -28,7 +28,7 @@ abstract/           site statique de présentation
 - **Sémantique** : portées, déclarations, types, génériques, diagnostics.
 - **Mutations** : insertion, édition, suppression, déplacement, duplication, réordonnancement, contrats. Atomiques, avec réanalyse et rejet des régressions dures.
 - **Simulation** : Run live coopératif par défaut, Run borné, debug, trace.
-- **Transpilation** : JavaScript et Python.
+- **Transpilation** : JavaScript, Python et C expérimental restreint.
 - **Dashboard** : export HTML autonome avec moteur embarqué.
 
 ## Données
@@ -60,7 +60,7 @@ pnpm test
 - moteur, types, portées, génériques, lambdas, pointeurs ;
 - mutations et diagnostics ;
 - workspace, migrations, sauvegardes ;
-- transpilation JavaScript/Python ;
+- transpilation JavaScript/Python et C expérimental ;
 - exemples, widgets, entrées typées, exercices, verrou PBKDF2 ;
 - Run live, dashboard exporté, widgets de plugin et mini-carte ;
 - SDK Core, Runtime, Transpiler, Debug, Project, Graph et Plugin ;
